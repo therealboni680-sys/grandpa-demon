@@ -33,8 +33,7 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
 
         // Find OK Button
         CCMenuItemSpriteExtra* okButton = nullptr;
-        CCObject* obj_ok;
-        CCARRAY_FOREACH(menu->getChildren(), obj_ok) {
+        for (auto obj_ok : CCArrayExt<CCNode*>(menu->getChildren())) {
             if (auto newObj = dynamic_cast<CCMenuItemSpriteExtra*>(obj_ok)) {
                 if (newObj->getPositionY() < 0) {
                     okButton = newObj;
